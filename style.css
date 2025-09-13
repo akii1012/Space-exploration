@@ -1,0 +1,586 @@
+:root {
+    --space-black: #0F0F23;
+    --nebula-purple: #6366F1;
+    --star-gold: #FCD34D;
+    --mars-red: #DC2626;
+    --moon-silver: #E5E7EB;
+    --white: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    color: var(--white);
+    background: var(--space-black);
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+.header {
+    background: rgba(15, 15, 35, 0.95);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Orbitron', monospace;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--star-gold);
+}
+
+.logo i {
+    font-size: 2rem;
+    color: var(--nebula-purple);
+}
+
+.nav {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav a {
+    text-decoration: none;
+    color: var(--moon-silver);
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav a:hover {
+    color: var(--star-gold);
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    background: radial-gradient(ellipse at center, var(--nebula-purple) 0%, var(--space-black) 70%);
+}
+
+.stars-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--white);
+    border-radius: 50%;
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+.hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-family: 'Orbitron', monospace;
+    font-size: 4rem;
+    font-weight: 900;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, var(--star-gold) 0%, var(--white) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero p {
+    font-size: 1.4rem;
+    margin-bottom: 3rem;
+    opacity: 0.9;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-primary, .btn-secondary {
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--nebula-purple) 0%, var(--mars-red) 100%);
+    color: var(--white);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--star-gold);
+    border: 2px solid var(--star-gold);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+}
+
+.btn-secondary:hover {
+    background: var(--star-gold);
+    color: var(--space-black);
+}
+
+/* Discoveries Section */
+.discoveries-section {
+    padding: 100px 0;
+    background: linear-gradient(135deg, var(--space-black) 0%, #1a1a2e 100%);
+}
+
+.discoveries-section h2 {
+    text-align: center;
+    font-family: 'Orbitron', monospace;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 3rem;
+    color: var(--star-gold);
+}
+
+/* Masonry Grid */
+.masonry-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    grid-auto-rows: minmax(200px, auto);
+}
+
+.discovery-card {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(220, 38, 38, 0.1) 100%);
+    border-radius: 15px;
+    padding: 2rem;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.discovery-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--star-gold);
+    box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2);
+}
+
+.discovery-card.large {
+    grid-row: span 2;
+}
+
+.discovery-card.medium {
+    grid-row: span 1;
+}
+
+.discovery-card.small {
+    grid-row: span 1;
+}
+
+.card-image {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--nebula-purple) 0%, var(--mars-red) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+    color: var(--white);
+}
+
+.large .card-image {
+    width: 120px;
+    height: 120px;
+    font-size: 3rem;
+}
+
+.card-content h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--star-gold);
+}
+
+.card-content p {
+    margin-bottom: 1rem;
+    opacity: 0.9;
+    line-height: 1.6;
+}
+
+.card-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.card-stats span {
+    background: rgba(99, 102, 241, 0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    text-align: center;
+    color: var(--star-gold);
+}
+
+.card-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--mars-red);
+    color: var(--white);
+    padding: 0.3rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Timeline Section */
+.timeline-section {
+    padding: 100px 0;
+    background: var(--space-black);
+}
+
+.timeline-section h2 {
+    text-align: center;
+    font-family: 'Orbitron', monospace;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 3rem;
+    color: var(--star-gold);
+}
+
+.timeline-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(99, 102, 241, 0.05);
+    padding: 2rem;
+}
+
+.timeline-scroll {
+    display: flex;
+    gap: 2rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 2rem 0;
+}
+
+.timeline-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.timeline-item {
+    min-width: 300px;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.timeline-year {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--star-gold);
+    margin-bottom: 1rem;
+}
+
+.timeline-content {
+    background: rgba(99, 102, 241, 0.1);
+    border-radius: 15px;
+    padding: 2rem;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    transition: all 0.3s ease;
+}
+
+.timeline-content:hover {
+    transform: translateY(-5px);
+    border-color: var(--star-gold);
+}
+
+.timeline-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--nebula-purple) 0%, var(--mars-red) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 1.5rem;
+    color: var(--white);
+}
+
+.timeline-content h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--white);
+}
+
+.timeline-content p {
+    opacity: 0.8;
+    line-height: 1.6;
+}
+
+.timeline-controls {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.timeline-btn {
+    width: 50px;
+    height: 50px;
+    background: var(--nebula-purple);
+    border: none;
+    border-radius: 50%;
+    color: var(--white);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    pointer-events: all;
+    font-size: 1.2rem;
+}
+
+.timeline-btn:hover {
+    background: var(--star-gold);
+    color: var(--space-black);
+    transform: scale(1.1);
+}
+
+/* Missions Section */
+.missions-section {
+    padding: 100px 0;
+    background: linear-gradient(135deg, #1a1a2e 0%, var(--space-black) 100%);
+}
+
+.missions-section h2 {
+    text-align: center;
+    font-family: 'Orbitron', monospace;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 3rem;
+    color: var(--star-gold);
+}
+
+.missions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+.mission-card {
+    background: rgba(99, 102, 241, 0.1);
+    border-radius: 15px;
+    padding: 2rem;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.mission-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--star-gold);
+}
+
+.mission-status {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.mission-status.active {
+    background: var(--nebula-purple);
+    color: var(--white);
+}
+
+.mission-status.planned {
+    background: var(--mars-red);
+    color: var(--white);
+}
+
+.mission-card h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--star-gold);
+}
+
+.mission-card p {
+    margin-bottom: 2rem;
+    opacity: 0.9;
+    line-height: 1.6;
+}
+
+.mission-progress {
+    margin-top: 1rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(99, 102, 241, 0.3);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--nebula-purple) 0%, var(--star-gold) 100%);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.mission-progress span {
+    font-size: 0.9rem;
+    color: var(--star-gold);
+}
+
+/* Footer */
+.footer {
+    background: var(--space-black);
+    padding: 2rem 0;
+    text-align: center;
+    border-top: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+.footer p {
+    opacity: 0.8;
+}
+
+/* Animations */
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .nav {
+        display: none;
+    }
+    
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .hero p {
+        font-size: 1.1rem;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .masonry-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .discovery-card.large,
+    .discovery-card.medium,
+    .discovery-card.small {
+        grid-row: span 1;
+    }
+    
+    .timeline-item {
+        min-width: 250px;
+    }
+    
+    .timeline-controls {
+        display: none;
+    }
+    
+    .missions-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .discoveries-section h2,
+    .timeline-section h2,
+    .missions-section h2 {
+        font-size: 2rem;
+    }
+    
+    .discovery-card,
+    .mission-card {
+        padding: 1.5rem;
+    }
+    
+    .timeline-container {
+        padding: 1rem;
+    }
+    
+    .timeline-item {
+        min-width: 200px;
+    }
+    
+    .timeline-content {
+        padding: 1.5rem;
+    }
+}
